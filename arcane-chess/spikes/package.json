@@ -1,0 +1,13 @@
+{
+  "name": "arcane-chess-spikes",
+  "private": true,
+  "description": "Verification scripts for chess.js rules and Stockfish WASM",
+  "scripts": {
+    "rules": "node rules-spike.mjs",
+    "ai": "node ai-spike.cjs"
+  },
+  "dependencies": {
+    "chess.js": "1.4.0",
+    "stockfish": "19.0.1"
+  }
+}
