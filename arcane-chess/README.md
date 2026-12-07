@@ -6,6 +6,9 @@
 **Κατάσταση:** σχεδιασμός ολοκληρώθηκε · τα βασικά εργαλεία (κανόνες + AI) επαληθεύτηκαν με
 spikes · επόμενο βήμα: Φάση 0.
 
+**Αποφάσεις (7/12/2026):** δύο iPhone σε διαφορετικά μέρη (online = κύριο mode) · ιδιωτική χρήση ·
+Firebase για backend και hosting · private repo.
+
 | Έγγραφο | Περιεχόμενο |
 |---|---|
 | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | Επίπεδα, ροή κίνησης, state machine, interfaces, AI, online, δομή φακέλων |
@@ -20,4 +23,4 @@ spikes · επόμενο βήμα: Φάση 0.
 ## Stack με μια ματιά
 
 TypeScript · Vite · React · Three.js (React Three Fiber) · chess.js · Stockfish 19 (WASM, Web Worker)
-· GSAP · Howler · Vitest · Playwright · GitHub Actions · GitHub Pages
+· GSAP · Howler · Firebase (Auth, Firestore, Hosting) · Vitest · Playwright (Chromium + WebKit) · GitHub Actions

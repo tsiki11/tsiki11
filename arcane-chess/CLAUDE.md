@@ -1,7 +1,11 @@
 # CLAUDE.md — Arcane Chess
 
-Animated 3D chess (web) where pieces fight on capture. Full FIDE rules, vs AI (Stockfish) and
-2-player (hot-seat now, online later). Owner communicates in Greek; keep English technical terms.
+Animated 3D chess (web) where pieces fight on capture. Full FIDE rules. Primary mode: online between
+two iPhones (live or async); also vs AI (Stockfish). Private project: only two accounts may access games.
+Owner communicates in Greek; keep English technical terms.
+
+**Primary target: iOS Safari (WebKit), installed to Home Screen.** See `docs/ARCHITECTURE.md` §16.
+Backend + hosting: Firebase (Auth, Firestore, Hosting). Repo: private.
 
 Read before changing code: `docs/ARCHITECTURE.md`, `docs/ROADMAP.md` (current phase + success
 criteria), `docs/TEST-PLAN.md`.
@@ -25,6 +29,10 @@ criteria), `docs/TEST-PLAN.md`.
 
 - TypeScript strict. No `any` in `core/`.
 - Stockfish: `lite-single` build only (no COOP/COEP headers needed; static hosting).
+- Online games: Firestore `games/{id}.moves` (UCI list) is the source of truth; append via transaction;
+  Security Rules restrict to the two participant uids and to the side to move. Test rules with the emulator.
+- On `visibilitychange` → visible: resync game from Firestore and rebuild scene if WebGL context was lost.
+- E2E runs on Chromium and WebKit; every phase ends with a manual check on both iPhones.
 - Every new asset gets a line in `public/CREDITS.md` (source, author, license). No Harry Potter
   names, logos, characters, music or fonts.
 - Phase gate: do not start a roadmap phase before the previous phase's success criteria pass.
