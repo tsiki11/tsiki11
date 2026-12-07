@@ -1,0 +1,562 @@
+{
+ "experiment_id": "S004_v1.0_EURUSD_20261207T182324",
+ "strategy_id": "S004",
+ "strategy_name": "1H z-score reversion, 4H no-trend",
+ "version": "1.0",
+ "hypothesis": "Hypothesis: on 1H, EURUSD over-extensions (close more than 2 standard deviations from its\n20-hour mean) revert toward the mean more often than they extend, provided the higher\ntimeframe is not in a strong trend (4H ADX14 < adx_max). Motivated by our own development\ndata, not by hope: S001 (1H trend entries) won only 31% at 2R - price reverted after\nshort-term moves more often than it continued - and the 2022-24 period was a 1.05-1.12 range.\nShort-horizon reversal in major FX pairs is also widely reported for intraday horizons.",
+ "asset": "EURUSD",
+ "timeframe": "1H entry, 4H regime filter",
+ "data_source": "FXCM public archive (candledata.fxcorporate.com)",
+ "historical_period": {
+  "warmup": "2015-07-01",
+  "warmup_start": "2015-07-01",
+  "is_start": "2016-01-01",
+  "val_start": "2022-07-01",
+  "oos_start": "2024-09-01",
+  "end": "2026-10-31 23:59"
+ },
+ "params": {
+  "n": 20,
+  "z_entry": 2.0,
+  "adx_n": 14,
+  "adx_max": 25,
+  "atr_n": 14,
+  "sl_atr": 1.5,
+  "max_bars": 24
+ },
+ "risk_settings": {
+  "initial_equity": 10000.0,
+  "risk_per_trade": 0.005,
+  "max_risk_per_trade": 0.01,
+  "max_leverage": 30.0,
+  "max_open_positions": 1
+ },
+ "transaction_costs": {
+  "extra_spread_pips": 0.0,
+  "min_spread_pips": 0.0,
+  "commission_per_lot_side": 3.5,
+  "slippage_pips": 0.1,
+  "swap_per_lot_night": 6.0,
+  "rollover_hour_utc": 21
+ },
+ "acceptance_criteria": {
+  "min_sharpe": 1.0,
+  "min_profit_factor": 1.2,
+  "max_drawdown": 0.2,
+  "min_net_return": 0.0,
+  "min_trades_per_segment": 50,
+  "min_expectancy_r": 0.0,
+  "min_positive_wf_windows": 0.6,
+  "gate_rule": "validation passes all criteria AND in-sample expectancy > 0"
+ },
+ "lookahead_test_diff": 0.0,
+ "results": {
+  "in_sample": {
+   "Start": "2016-01-03",
+   "End": "2022-06-30",
+   "Years": 6.49,
+   "Initial equity": 10000.0,
+   "Final equity": 4928.766071416496,
+   "Net profit": -5071.233928583504,
+   "Total return": -0.5071233928583504,
+   "CAGR": -0.10329929389082104,
+   "Ann. volatility": 0.06678483016243163,
+   "Sharpe (excess)": -1.7094099121593982,
+   "Sharpe (rf=0)": -1.5989120564105732,
+   "Sortino": -1.9205247873081273,
+   "Max drawdown": -0.5377745693782305,
+   "VaR 95% (daily)": 0.006512401122931338,
+   "CVaR 95% (daily)": 0.010000752047336307,
+   "Calmar": -0.1920866098414706,
+   "Total trades": 1197,
+   "Trades / year": 184.4711239253881,
+   "Long trades": 608,
+   "Short trades": 589,
+   "Win rate": 0.47201336675020883,
+   "Profit factor": 0.7923724836668357,
+   "Expectancy ($/trade)": -3.890604785784086,
+   "Expectancy (R)": -0.10866973192369803,
+   "Avg trade return (% equity)": -0.0005293682183595832,
+   "Average win ($)": 31.456275221238126,
+   "Average loss ($)": -35.4902680832011,
+   "Payoff ratio": 0.8863352383671507,
+   "Max consecutive losses": 8,
+   "Avg holding (hours)": 7.841269841269841,
+   "Worst trade (R)": -1.1682366115119858,
+   "Trades losing > 1.1R (gaps/slippage)": 25,
+   "Total costs ($)": 1879.28
+  },
+  "validation": {
+   "Start": "2022-07-01",
+   "End": "2024-08-23",
+   "Years": 2.15,
+   "Initial equity": 10000.0,
+   "Final equity": 7958.69632145439,
+   "Net profit": -2041.3036785456097,
+   "Total return": -0.20413036785456096,
+   "CAGR": -0.10080624818547879,
+   "Ann. volatility": 0.07499685966789868,
+   "Sharpe (excess)": -1.957630341691623,
+   "Sharpe (rf=0)": -1.3791251885518991,
+   "Sortino": -2.5387475946649323,
+   "Max drawdown": -0.22972088574993843,
+   "VaR 95% (daily)": 0.007916448097193862,
+   "CVaR 95% (daily)": 0.010039422191153231,
+   "Calmar": -0.438820561989348,
+   "Total trades": 460,
+   "Trades / year": 214.07729878955195,
+   "Long trades": 212,
+   "Short trades": 248,
+   "Win rate": 0.4652173913043478,
+   "Profit factor": 0.83950615073183,
+   "Expectancy ($/trade)": -4.021660170751323,
+   "Expectancy (R)": -0.08788575240812611,
+   "Avg trade return (% equity)": -0.00043804787872404785,
+   "Average win ($)": 45.21837149532616,
+   "Average loss ($)": -46.85648446563173,
+   "Payoff ratio": 0.9650397807478046,
+   "Max consecutive losses": 8,
+   "Avg holding (hours)": 7.51304347826087,
+   "Worst trade (R)": -1.7954301374826458,
+   "Trades losing > 1.1R (gaps/slippage)": 10,
+   "Total costs ($)": 951.89
+  }
+ },
+ "benchmarks": {
+  "in_sample": {
+   "EURUSD long 1x (no carry/costs)": {
+    "Start": "2016-01-03",
+    "End": "2022-06-30",
+    "Years": 6.49,
+    "Initial equity": 10000.0,
+    "Final equity": 9642.357596392749,
+    "Net profit": -357.64240360725125,
+    "Total return": -0.03576424036072512,
+    "CAGR": -0.005596924257856073,
+    "Ann. volatility": 0.07131942463006868,
+    "Sharpe (excess)": -0.14661436716183152,
+    "Sharpe (rf=0)": -0.04003997451563769,
+    "Sortino": -0.21583118915220353,
+    "Max drawdown": -0.1746028583837026,
+    "VaR 95% (daily)": 0.006643402608630683,
+    "CVaR 95% (daily)": 0.008773045289840381,
+    "Calmar": -0.03205516971295178,
+    "Total trades": 0
+   },
+   "EURUSD short 1x (no carry/costs)": {
+    "Start": "2016-01-03",
+    "End": "2022-06-30",
+    "Years": 6.49,
+    "Initial equity": 10000.0,
+    "Final equity": 10357.64240360725,
+    "Net profit": 357.64240360724943,
+    "Total return": 0.03576424036072501,
+    "CAGR": 0.005430088620835827,
+    "Ann. volatility": 0.07808098338541151,
+    "Sharpe (excess)": 0.008253417755612148,
+    "Sharpe (rf=0)": 0.10562223316015322,
+    "Sortino": 0.011996483990952688,
+    "Max drawdown": -0.1927376756694995,
+    "VaR 95% (daily)": 0.007269777475105177,
+    "CVaR 95% (daily)": 0.009947592120385818,
+    "Calmar": 0.02817346739278506,
+    "Total trades": 0
+   },
+   "Cash (T-bills)": {
+    "Total return": 0.0507784273104952,
+    "Years": 6.49
+   }
+  },
+  "validation": {
+   "EURUSD long 1x (no carry/costs)": {
+    "Start": "2022-07-01",
+    "End": "2024-08-23",
+    "Years": 2.15,
+    "Initial equity": 10000.0,
+    "Final equity": 10688.528973604802,
+    "Net profit": 688.5289736048016,
+    "Total return": 0.06885289736048006,
+    "CAGR": 0.03147329251532227,
+    "Ann. volatility": 0.08011691052172547,
+    "Sharpe (excess)": -0.09493212878521316,
+    "Sharpe (rf=0)": 0.451160611998491,
+    "Sortino": -0.13575765398020065,
+    "Max drawdown": -0.08903605943695314,
+    "VaR 95% (daily)": 0.00721924874765601,
+    "CVaR 95% (daily)": 0.01023807634132139,
+    "Calmar": 0.3534892796733514,
+    "Total trades": 0
+   },
+   "EURUSD short 1x (no carry/costs)": {
+    "Start": "2022-07-01",
+    "End": "2024-08-23",
+    "Years": 2.15,
+    "Initial equity": 10000.0,
+    "Final equity": 9311.4710263952,
+    "Net profit": -688.5289736047998,
+    "Total return": -0.06885289736047995,
+    "CAGR": -0.032654609783405286,
+    "Ann. volatility": 0.08061089232842843,
+    "Sharpe (excess)": -0.9391295521543886,
+    "Sharpe (rf=0)": -0.3956900279709011,
+    "Sortino": -1.3175257533035871,
+    "Max drawdown": -0.1506627089736452,
+    "VaR 95% (daily)": 0.007726891301213912,
+    "CVaR 95% (daily)": 0.010694275591271826,
+    "Calmar": -0.21673982902509353,
+    "Total trades": 0
+   },
+   "Cash (T-bills)": {
+    "Total return": 0.10045883971975056,
+    "Years": 2.15
+   }
+  }
+ },
+ "walk_forward_positive_share": 0.15789473684210525,
+ "walk_forward_windows": [
+  {
+   "window_start": "2016-01-03",
+   "window_end": "2016-01-31",
+   "return": 0.010588255303752847,
+   "trades": 19,
+   "win_rate": 0.5789473684210527,
+   "expectancy_R": 0.12055041849397276,
+   "max_dd": -0.013913739519127666
+  },
+  {
+   "window_start": "2016-02-01",
+   "window_end": "2016-07-31",
+   "return": -0.022903938790701517,
+   "trades": 84,
+   "win_rate": 0.47619047619047616,
+   "expectancy_R": -0.04082709937852075,
+   "max_dd": -0.08171110662729852
+  },
+  {
+   "window_start": "2016-08-01",
+   "window_end": "2017-01-31",
+   "return": -0.06422932327927133,
+   "trades": 99,
+   "win_rate": 0.4444444444444444,
+   "expectancy_R": -0.1260393978941316,
+   "max_dd": -0.09493896251859668
+  },
+  {
+   "window_start": "2017-02-01",
+   "window_end": "2017-07-31",
+   "return": -0.07185853736738468,
+   "trades": 88,
+   "win_rate": 0.4772727272727273,
+   "expectancy_R": -0.15795276521499294,
+   "max_dd": -0.09822274134096842
+  },
+  {
+   "window_start": "2017-08-01",
+   "window_end": "2018-01-31",
+   "return": -0.07597346667174831,
+   "trades": 80,
+   "win_rate": 0.45,
+   "expectancy_R": -0.19128211060656058,
+   "max_dd": -0.08046648605181128
+  },
+  {
+   "window_start": "2018-02-01",
+   "window_end": "2018-07-31",
+   "return": -0.07249107226922114,
+   "trades": 106,
+   "win_rate": 0.4339622641509434,
+   "expectancy_R": -0.134710951131722,
+   "max_dd": -0.07813122989617105
+  },
+  {
+   "window_start": "2018-08-01",
+   "window_end": "2019-01-31",
+   "return": -0.024329243151103408,
+   "trades": 95,
+   "win_rate": 0.5052631578947369,
+   "expectancy_R": -0.03425900599137335,
+   "max_dd": -0.05095402158167828
+  },
+  {
+   "window_start": "2019-02-01",
+   "window_end": "2019-07-31",
+   "return": -0.06817415734070331,
+   "trades": 96,
+   "win_rate": 0.4791666666666667,
+   "expectancy_R": -0.14194766613117682,
+   "max_dd": -0.09931975333846133
+  },
+  {
+   "window_start": "2019-08-01",
+   "window_end": "2020-01-31",
+   "return": -0.11662008815535041,
+   "trades": 92,
+   "win_rate": 0.40217391304347827,
+   "expectancy_R": -0.25961075631289826,
+   "max_dd": -0.12028313435205029
+  },
+  {
+   "window_start": "2020-02-01",
+   "window_end": "2020-07-31",
+   "return": -0.04725626497005686,
+   "trades": 64,
+   "win_rate": 0.453125,
+   "expectancy_R": -0.14705960033308418,
+   "max_dd": -0.05082054678875936
+  },
+  {
+   "window_start": "2020-08-01",
+   "window_end": "2021-01-31",
+   "return": 0.014308028028787056,
+   "trades": 73,
+   "win_rate": 0.5342465753424658,
+   "expectancy_R": 0.051306656467169635,
+   "max_dd": -0.06227737226380625
+  },
+  {
+   "window_start": "2021-02-01",
+   "window_end": "2021-07-31",
+   "return": -0.14020938789375514,
+   "trades": 106,
+   "win_rate": 0.42452830188679247,
+   "expectancy_R": -0.281548258522535,
+   "max_dd": -0.14351534383563658
+  },
+  {
+   "window_start": "2021-08-01",
+   "window_end": "2022-01-31",
+   "return": 0.041550646863197205,
+   "trades": 104,
+   "win_rate": 0.5769230769230769,
+   "expectancy_R": 0.09512450531940518,
+   "max_dd": -0.027794508875235713
+  },
+  {
+   "window_start": "2022-02-01",
+   "window_end": "2022-07-31",
+   "return": -0.017329881120356938,
+   "trades": 94,
+   "win_rate": 0.4787234042553192,
+   "expectancy_R": -0.028080142533984748,
+   "max_dd": -0.05961411237721859
+  },
+  {
+   "window_start": "2022-08-01",
+   "window_end": "2023-01-31",
+   "return": -0.008848691476953774,
+   "trades": 121,
+   "win_rate": 0.5041322314049587,
+   "expectancy_R": -0.004120327527041067,
+   "max_dd": -0.07148284773066071
+  },
+  {
+   "window_start": "2023-02-01",
+   "window_end": "2023-07-31",
+   "return": -0.07205288987497926,
+   "trades": 119,
+   "win_rate": 0.453781512605042,
+   "expectancy_R": -0.11902257784434708,
+   "max_dd": -0.0896885142810595
+  },
+  {
+   "window_start": "2023-08-01",
+   "window_end": "2024-01-31",
+   "return": -0.009168431089181084,
+   "trades": 102,
+   "win_rate": 0.49019607843137253,
+   "expectancy_R": -0.012237764407079701,
+   "max_dd": -0.04858101515135782
+  },
+  {
+   "window_start": "2024-02-01",
+   "window_end": "2024-07-31",
+   "return": -0.12039299321869745,
+   "trades": 105,
+   "win_rate": 0.4095238095238095,
+   "expectancy_R": -0.23377409409261776,
+   "max_dd": -0.12598396874929174
+  },
+  {
+   "window_start": "2024-08-01",
+   "window_end": "2024-08-23",
+   "return": -0.018881768718685188,
+   "trades": 10,
+   "win_rate": 0.3,
+   "expectancy_R": -0.3926745335433006,
+   "max_dd": -0.02141602909103013
+  }
+ ],
+ "cost_stress": [
+  {
+   "scenario": "base (data spread, $3.5/lot/side, 0.1 pip slip, $6 swap)",
+   "return": -0.605281819382187,
+   "sharpe": -1.7762617667458949,
+   "profit_factor": 0.8017606444098594,
+   "expectancy_R": -0.10289988848545839,
+   "max_dd": -0.622956184232661
+  },
+  {
+   "scenario": "zero costs (gross edge)",
+   "return": -0.34673726371154556,
+   "sharpe": -0.9212726618930113,
+   "profit_factor": 0.8953150614920092,
+   "expectancy_R": -0.05018406988492247,
+   "max_dd": -0.3830083117204788
+  },
+  {
+   "scenario": "spread x2",
+   "return": -0.6315124086936598,
+   "sharpe": -1.9048660210712491,
+   "profit_factor": 0.785226874769002,
+   "expectancy_R": -0.11217925388107111,
+   "max_dd": -0.6474094748235136
+  },
+  {
+   "scenario": "spread x2 + slippage 0.5 pip",
+   "return": -0.7081410521445523,
+   "sharpe": -2.294332610047259,
+   "profit_factor": 0.7360155174465383,
+   "expectancy_R": -0.14118993936921048,
+   "max_dd": -0.7169592663932087
+  },
+  {
+   "scenario": "spread x3 + slip 1 pip + $5 comm",
+   "return": -0.8326250325085357,
+   "sharpe": -3.2300299375541397,
+   "profit_factor": 0.6336524447360979,
+   "expectancy_R": -0.2154236756712196,
+   "max_dd": -0.83650008850097
+  },
+  {
+   "scenario": "retail spread: +0.8 pip extra, no commission",
+   "return": -0.594009760322225,
+   "sharpe": -1.7527280921712054,
+   "profit_factor": 0.8017681533397002,
+   "expectancy_R": -0.09941192370020924,
+   "max_dd": -0.6094143734365426
+  }
+ ],
+ "monte_carlo": {
+  "n_sims": 5000,
+  "n_trades": 1657,
+  "risk_pct": 0.005,
+  "final_return_p5": -0.7060995841875414,
+  "final_return_p50": -0.586784552830292,
+  "final_return_p95": -0.4165676602014512,
+  "prob_loss": 1.0,
+  "max_dd_p50": -0.6041547590927371,
+  "max_dd_p95_worst": -0.7173380589780788,
+  "mean_R_ci95": [
+   -0.15255769314774245,
+   -0.052929843373516326
+  ]
+ },
+ "acceptance_validation": {
+  "Sharpe > 1.0": false,
+  "Profit factor > 1.2": false,
+  "Max DD < 20%": false,
+  "Net return > 0": false,
+  "Trades >= 50": true,
+  "Expectancy (R) > 0": false,
+  "Positive WF windows >= 60%": false
+ },
+ "dev_gate_passed": false,
+ "final_decision": "REJECTED",
+ "data_quality": {
+  "source": "FXCM public archive (candledata.fxcorporate.com)",
+  "asset": "EURUSD",
+  "timeframe": "1H",
+  "raw_rows": 67955,
+  "warnings": [
+   "source has no volume data",
+   "more than 2% of session hours missing"
+  ],
+  "sorted_chronologically": true,
+  "duplicate_timestamps": 0,
+  "timezone": "UTC",
+  "missing_values": 0,
+  "flat_zero_volume_rows_removed": 0,
+  "flat_rows_inside_session": 0,
+  "out_of_session_rows_removed": 74,
+  "invalid_ohlc_rows": 0,
+  "negative_spread_rows": 1013,
+  "spread_pips_median": 0.20000000000131024,
+  "spread_pips_p95": 1.40000000000029,
+  "spread_pips_p99": 5.199999999998539,
+  "wide_spread_rows(>5pip)": 721,
+  "abnormal_moves": 17,
+  "abnormal_move_times": [
+   "2015-10-28 18:00:00+00:00",
+   "2015-12-03 13:00:00+00:00",
+   "2016-03-10 12:00:00+00:00",
+   "2016-06-03 12:00:00+00:00",
+   "2016-06-24 02:00:00+00:00",
+   "2017-04-23 21:00:00+00:00",
+   "2019-03-20 18:00:00+00:00",
+   "2019-09-12 13:00:00+00:00",
+   "2021-06-16 18:00:00+00:00",
+   "2021-11-30 15:00:00+00:00",
+   "2022-11-10 13:00:00+00:00",
+   "2023-12-13 19:00:00+00:00",
+   "2024-09-01 21:00:00+00:00",
+   "2024-11-06 00:00:00+00:00",
+   "2025-08-01 12:00:00+00:00",
+   "2026-08-09 21:00:00+00:00",
+   "2026-09-16 18:00:00+00:00"
+  ],
+  "weekend_gaps": 554,
+  "unexpected_gaps(>1h)": 24,
+  "largest_unexpected_gaps": [
+   "2026-08-09 21:00:00+00:00 (100 days 01:00:00)",
+   "2025-07-27 21:00:00+00:00 (16 days 01:00:00)",
+   "2024-12-29 22:00:00+00:00 (16 days 01:00:00)",
+   "2025-01-12 22:00:00+00:00 (9 days 01:00:00)",
+   "2024-09-01 21:00:00+00:00 (9 days 01:00:00)",
+   "2023-07-09 21:00:00+00:00 (9 days 01:00:00)",
+   "2020-01-02 06:00:00+00:00 (5 days 09:00:00)",
+   "2019-01-02 05:00:00+00:00 (4 days 08:00:00)",
+   "2017-12-26 04:00:00+00:00 (3 days 07:00:00)",
+   "2016-01-03 22:00:00+00:00 (3 days 04:00:00)"
+  ],
+  "start": "2015-07-01 00:00:00+00:00",
+  "end": "2026-10-30 20:00:00+00:00",
+  "clean_rows": 67881,
+  "expected_session_hours": 71580,
+  "missing_session_hours": 3699,
+  "missing_session_pct": 5.168,
+  "cross_check_vs_dukascopy": {
+   "common_hours": 42900,
+   "period": [
+    "2015-07-01 00:00:00+00:00",
+    "2022-05-31 23:00:00+00:00"
+   ],
+   "hourly_return_corr_by_lag": {
+    "-2h": -0.0003685963337021035,
+    "-1h": -0.004620918805017491,
+    "+0h": 0.9984831535869334,
+    "+1h": -0.005155303248541104,
+    "+2h": -0.0005336412071209986
+   },
+   "mid_close_abs_diff_pips": {
+    "median": 0.05000000000032756,
+    "p99": 1.3999999999980695
+   },
+   "median_spread_pips": {
+    "primary": 0.1999999999990898,
+    "secondary": 0.2999999999997449
+   }
+  },
+  "cross_check_vs_yahoo_daily": {
+   "overlap_days": 2830,
+   "daily_return_corr_by_lag": {
+    "-1d": 0.9593037447242874,
+    "+0d": 0.03496781071127206,
+    "+1d": -0.010966307752285619
+   },
+   "daily_return_corr_aligned": 0.9593037447242874,
+   "weekly_return_corr": 0.7896474294643322,
+   "median_abs_level_diff_pct": 0.010109385943712912,
+   "p99_abs_level_diff_pct": 0.4221095191578843
+  }
+ }
+}

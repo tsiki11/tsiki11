@@ -67,6 +67,8 @@ def run_backtest(data: pd.DataFrame, signals: pd.DataFrame, spec: InstrumentSpec
     sl_d, tp_d = sig["sl_dist"].values, sig["tp_dist"].values
     ex_l = sig["exit_long"].fillna(False).astype(bool).values
     ex_s = sig["exit_short"].fillna(False).astype(bool).values
+    # optional time stop: close at the next open once the position has been held max_bars bars
+    mx = sig["max_bars"].values if "max_bars" in sig else np.full(len(df), np.nan)
 
     # bars followed by a hole in the data longer than a normal weekend: we cannot know what
     # happened inside the hole, so the position is closed at this bar's close (neutral) instead of
@@ -109,10 +111,11 @@ def run_backtest(data: pd.DataFrame, signals: pd.DataFrame, spec: InstrumentSpec
                 close(i, pos["tp"], "TP_gap_open")
         if pos is not None and pend_exit:
             d = pos["dir"]
-            close(i, (bo[i] - slip) if d > 0 else (ao[i] + slip), "signal_exit_open")
+            close(i, (bo[i] - slip) if d > 0 else (ao[i] + slip),
+                  "time_stop_open" if pos.get("time_stop") else "signal_exit_open")
         pend_exit = False
         if pend_entry is not None and pos is None:
-            d, sld, tpd, st = pend_entry
+            d, sld, tpd, st, mb = pend_entry
             fill = ao[i] + slip if d > 0 else bo[i] - slip
             sl = fill - d * sld
             tp = fill + d * tpd if not np.isnan(tpd) else (np.inf if d > 0 else -np.inf)
@@ -122,7 +125,7 @@ def run_backtest(data: pd.DataFrame, signals: pd.DataFrame, spec: InstrumentSpec
                 equity -= com_in
                 pos = {"dir": d, "entry": fill, "sl": sl, "tp": tp, "units": sz.units,
                        "planned_risk": sz.planned_risk, "com_in": com_in, "swap": 0.0,
-                       "i": i, "signal_time": st, "entry_time": t[i]}
+                       "i": i, "signal_time": st, "entry_time": t[i], "max_bars": mb}
         pend_entry = None
         # ---------- swap: position open across the rollover hour
         if pos is not None and t[i].hour == cost.rollover_hour_utc and pos["i"] < i:
@@ -151,13 +154,15 @@ def run_backtest(data: pd.DataFrame, signals: pd.DataFrame, spec: InstrumentSpec
             eq_curve[i] = equity + mtm * pos["units"] * d
             if (d > 0 and ex_l[i]) or (d < 0 and ex_s[i]):
                 pend_exit = True
+            if not np.isnan(pos["max_bars"]) and i - pos["i"] + 1 >= pos["max_bars"]:
+                pend_exit, pos["time_stop"] = True, True
         else:
             eq_curve[i] = equity
         e = entry_sig[i]
         if e != 0 and i + 1 < len(df) and not nxt_gap[i]:
             flat_next = pos is None or pend_exit
             if flat_next or (pos is not None and pos["dir"] != e and pend_exit):
-                pend_entry = (e, sl_d[i], tp_d[i], t[i])
+                pend_entry = (e, sl_d[i], tp_d[i], t[i], mx[i])
     if pos is not None:                                  # close at the end of the test window
         i = len(df) - 1
         close(i, bc[i] if pos["dir"] > 0 else ac[i], "end_of_test")

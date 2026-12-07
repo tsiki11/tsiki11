@@ -120,3 +120,19 @@ def test_htf_event_fires_once_and_daily_bars_roll_at_21utc():
     assert d1.index[0] == pd.Timestamp("2024-01-07 21:00", tz="UTC") and d1.close.iloc[0] == 20.0
     d = I.align_htf(d1, "24h", idx)
     assert np.isnan(d["close"].iloc[19]) and d["close"].iloc[20] == 20.0   # known at 21:00 close
+
+
+def test_time_stop_closes_at_next_open():
+    import numpy as np, pandas as pd
+    from trading_bot.backtester import run_backtest
+    from trading_bot.config import INSTRUMENTS, RiskConfig, CostModel
+    idx = pd.date_range("2024-01-08 00:00", periods=10, freq="h", tz="UTC")
+    mid = np.full(10, 1.1000)
+    df = pd.DataFrame({f"{s}_{k}": mid + (0.00001 if s == "ask" else -0.00001)
+                       for s in ("bid", "ask") for k in ("open", "high", "low", "close")}, index=idx)
+    sig = pd.DataFrame({"entry": [1] + [0] * 9, "sl_dist": 0.0020, "tp_dist": 0.0040,
+                        "exit_long": False, "exit_short": False, "max_bars": 3.0}, index=idx)
+    r = run_backtest(df, sig, INSTRUMENTS["EURUSD"], RiskConfig(), CostModel(swap_per_lot_night=0))
+    t = r.trades.iloc[0]
+    # entry at open of bar 1; held bars 1,2,3 -> exit at open of bar 4
+    assert t["entry_time"] == idx[1] and t["exit_time"] == idx[4] and t["exit_reason"] == "time_stop_open"

@@ -8,6 +8,7 @@ Signal frame (index = bar open time; values decided at that bar's CLOSE):
     exit_long  : True -> close an open long at next bar open
     exit_short : True -> close an open short at next bar open
     quality    : optional numeric signal-quality score (diagnostics)
+    max_bars   : optional time stop (bars held, incl. the entry bar) -> close at next open
 """
 from __future__ import annotations
 
